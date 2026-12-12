@@ -125,12 +125,11 @@ a{color:var(--gold)}
 <button data-t="songs"><b>♪</b>詩歌</button>
 <button data-t="me"><b>☺</b>我的</button>
 </nav>
+<script src="config.js"></script>
 <script src="data/gen.js"></script>
-<script src="data/gen_en.js"></script>
-<script src="data/sc.js"></script>
 <script>
 (function(){
-var VER='1.8.1', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.9.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0,pl:0,sh:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -141,6 +140,18 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function $(id){return document.getElementById(id);}
 function today(){var d=new Date();function p(n){return n<10?'0'+n:''+n;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function dayDiff(a,b){return Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000);}
+function aurl(u){return ((BSD.CFG&&BSD.CFG.audioBase)||'')+u;}
+var LD={};
+function loadData(u,cb){
+  var e=LD[u];if(e&&e.ok){if(cb){cb();}return;}
+  if(e){if(cb){e.q.push(cb);}return;}
+  e=LD[u]={ok:0,q:cb?[cb]:[]};
+  var sc2=document.createElement('script');sc2.src=u;
+  sc2.onload=function(){e.ok=1;var q=e.q,i;e.q=[];for(i=0;i<q.length;i++){q[i]();}};
+  sc2.onerror=function(){delete LD[u];};
+  document.head.appendChild(sc2);
+}
+function needEN(){if(S.par&&!(BSD.EN)){loadData('data/gen_en.js',function(){if(!cur.ch||cur.step===1){var y=window.scrollY;render();window.scrollTo(0,y);}});}}
 function sc(x){if(S.lang!=='sc'||!BSD.SC){return x;}var o='',i,m=BSD.SC;for(i=0;i<x.length;i++){var ch=x.charAt(i);o+=m[ch]||ch;}return o;}
 function enOf(c,v,items,i){var a=(BSD.EN&&BSD.EN[c])||[],n=9999,k,o=[];for(k=i+1;k<items.length;k++){if(typeof items[k][0]==='number'){n=items[k][0];break;}}
   for(k=0;k<a.length;k++){if(a[k][0]>=v&&a[k][0]<n){o.push(a[k][1]);}}return o.join(' ');}
@@ -152,6 +163,7 @@ function scWalk(n){var k;if(n.nodeType===3){var pn=n.parentNode;if(pn&&/^(TEXTAR
 function langApply(){
   document.documentElement.setAttribute('lang',S.lang==='sc'?'zh-Hans':'zh-Hant');
   if(S.lang==='sc'&&!scObs&&window.MutationObserver){scObs=new MutationObserver(function(ms){var i,j;for(i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData'){scWalk(m.target);}else{for(j=0;j<m.addedNodes.length;j++){scWalk(m.addedNodes[j]);}}}});scObs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+  if(S.lang==='sc'&&!BSD.SC){loadData('data/sc.js',function(){langApply();render();});return;}
   if(S.lang==='sc'){scWalk(document.body);document.title=sc(document.title);}else{document.title='321 聖經詩歌靈修';}
 }
 function applyLook(){document.documentElement.setAttribute('data-theme',S.theme);document.documentElement.style.setProperty('--fs',[16,18,21,24,27][S.fs]+'px');}
@@ -338,7 +350,7 @@ function bindCommon(){
 }
 document.getElementById('nav').onclick=function(e){var t=e.target;while(t&&!t.getAttribute('data-t')){t=t.parentNode;if(!t||t===document.body){return;}}if(cur.ch){stash();}setTab(t.getAttribute('data-t'));window.scrollTo(0,0);};
 $('back').onclick=function(){stash();cur.ch=0;render();};
-langApply();applyLook();render();
+langApply();applyLook();render();needEN();
 
 
 /* ===== 小智 ===== */
@@ -493,7 +505,7 @@ function plPlay(c,keep){
   var s=BOOK.songs[c];if(!s||!s.au){return;}
   if(T.on){ttsStop();}
   var a=plAudio();
-  if(PL.c!==c){PL.c=c;a.src=s.au;}
+  if(PL.c!==c){PL.c=c;a.src=aurl(s.au);}
   if(!keep){PL.hist=[];plBagFill();}
   PL.rdy=true;a.loop=(S.pl===1);
   var p=a.play();if(p&&p.catch){p.catch(function(){plUI();});}
@@ -584,7 +596,7 @@ function ttsBarClick(e){
   if(t.id==='ttsgo'){if(T.on&&T.paused){ttsResume();}else{ttsStart(cur.ch,0);}}
   else if(t.id==='ttspa'){ttsPause();}
   else if(t.id==='ttsst'){ttsStop();}
-  else if(t.id==='parb'){S.par=S.par?0:1;save();var sy=window.scrollY;render();window.scrollTo(0,sy);}
+  else if(t.id==='parb'){S.par=S.par?0:1;save();needEN();var sy=window.scrollY;render();window.scrollTo(0,sy);}
   else if(t.id==='xzb'){xzOpen(cur.ch,0);}
   else if(t.id==='ttsvo'){S.tv=(S.tv+1)%VOICES.length;save();ttsUI();if(T.on){ttsStart(cur.ch,T.curv);}}
   else if(t.id==='ttsra'){S.tr=(S.tr+1)%RATES.length;save();ttsUI();if(T.on){ttsStart(cur.ch,T.curv);}}
