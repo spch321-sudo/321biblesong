@@ -99,7 +99,7 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.0.1', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.0.2', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -149,7 +149,7 @@ function bibleHTML(){
   var h='<div class="card"><h2>創世記</h2><p class="sub">點一章開始。亮起的是已完成的章。</p><div class="grid">',c;
   for(c=1;c<=50;c++){h+='<button class="s'+status(c)+(S.done[c]?' dn':'')+'" data-open="'+c+'">'+c+'<i></i></button>';}
   h+='</div><p class="leg"><i style="background:#c00"></i>有詩歌影片<i style="background:var(--gold)"></i>只有歌詞</p>'+
-     '<p class="sub">第 1–10 章有完整靈修內容；第 11–50 章目前可讀經文與歌詞，靈修內容製作中。其他書卷陸續加入。</p></div>';
+     '<p class="sub">第 1–20 章有完整靈修內容；第 21–50 章目前可讀經文與歌詞，靈修內容製作中。其他書卷陸續加入。</p></div>';
   return h;
 }
 function songsHTML(){
