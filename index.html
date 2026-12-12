@@ -116,7 +116,7 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.4.1', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.5.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -143,6 +143,7 @@ function open(c,step){cur.ch=c;cur.step=step||0;render();window.scrollTo(0,0);}
 function render(){
   if(T.on&&(cur.ch!==T.ch||cur.step!==1)){ttsStop();}
   if($('shbg')){closeSheet();}
+  if($('xzp')){xzClose();}
   var bs=document.getElementById('nav').getElementsByTagName('button'),i;
   for(i=0;i<bs.length;i++){bs[i].className=(bs[i].getAttribute('data-t')===cur.tab&&!cur.ch)?'on':'';}
   $('back').style.display=cur.ch?'':'none';
@@ -229,7 +230,7 @@ function devoHTML(){
   else if(st===3){h+='<div class="card"><h2>想：默想</h2>';for(i=0;i<dv.essay.length;i++){h+='<p>'+esc(dv.essay[i])+'</p>';}
     var labs=['看見神','看見自己','看見恩典'];
     for(i=0;i<3;i++){h+='<h3>'+(i+1)+'　'+labs[i]+'</h3><p>'+esc(dv.q[i])+'</p><textarea data-n="'+i+'" placeholder="寫下我的領受（可不寫）">'+esc(n[i])+'</textarea>';}
-    h+='<button class="btn" data-step="4">下一步：行</button></div>';}
+    h+='<button class="btn sm ghost" id="xzask">✨ 問小智</button><button class="btn" data-step="4">下一步：行</button></div>';}
   else if(st===4){h+='<div class="card"><h2>行：今天的 920 行動</h2><details id="d920"'+(S.seen920?'':' open')+'><summary>什麼是 920？誰是我的「2」？</summary>'+
     '<p><b>920</b> 是 321 的生活操練。<b>2</b> 是每一位跟我有關係的人；<b>0</b> 是無己，不以自己為中心，讓耶穌在我裡面活；<b>9</b> 是聖靈所結的九種果子：仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制（加拉太書 5:22–23）。合起來就是：面對我的「2」，活出無己的「0」，結出「9」的果子。</p>'+
     '<p><b>誰是我的「2」？</b>配偶、兒女、父母、同事、鄰居、小家的家人，凡是神放在我身邊的人，都是我的「2」。今天只選一位。</p></details>'+
@@ -251,8 +252,9 @@ function bindDevo(){
   if($('ttsbar')){$('ttsbar').onclick=ttsBarClick;ttsUI();}
   view.onclick=function(e){
     var t=e.target;
-    while(t&&t!==view&&!(t.getAttribute&&(t.getAttribute('data-step')!==null||t.getAttribute('data-v')||t.getAttribute('data-jump')||t.getAttribute('data-q')!==null||t.getAttribute('data-ext')!==null||t.id==='ytp'||t.id==='fin'||t.id==='share'||t.getAttribute('data-open')))){t=t.parentNode;}
+    while(t&&t!==view&&!(t.getAttribute&&(t.getAttribute('data-step')!==null||t.getAttribute('data-v')||t.getAttribute('data-jump')||t.getAttribute('data-q')!==null||t.getAttribute('data-ext')!==null||t.id==='ytp'||t.id==='xzask'||t.id==='fin'||t.id==='share'||t.getAttribute('data-open')))){t=t.parentNode;}
     if(!t||t===view){return;}
+    if(t.id==='xzask'){stash();xzOpen(c,0);return;}
     if(t.id==='ytp'){$('ytb').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+s.yt+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="詩歌"></iframe>';return;}
     if(t.getAttribute('data-ext')!==null){var ex=$('ex'+t.getAttribute('data-ext'));ex.style.display=ex.style.display==='none'?'':'none';return;}
     if(t.getAttribute('data-jump')){e.preventDefault();var v=t.getAttribute('data-jump');stash();cur.step=1;render();var el=$('v'+v);if(el){el.scrollIntoView({block:'center'});el.className+=' fl';}return;}
@@ -299,12 +301,77 @@ $('back').onclick=function(){stash();cur.ch=0;render();};
 applyLook();render();
 
 
+/* ===== 小智 ===== */
+var XZ={c:0,v:0,busy:false,len:1,msgs:[]},XZLEN=[['短',500,'約 150 字內'],['中',1100,'約 300 字'],['長',2000,'約 600 字']];
+function xzSys(c,v){
+  var s=song(c),its=BOOK.ch[c],i,tx='';
+  for(i=0;i<its.length;i++){if(its[i][1]&&typeof its[i][0]==='number'){tx+=its[i][0]+' '+its[i][1]+'\n';}}
+  return '你是「小智」，321聖經詩歌靈修 App 裡陪伴讀經的福音派基督徒助手，用溫暖、淺顯、有條理的繁體中文回答。\n'+
+  '原則：一、一切以聖經為準，引用經文用和合本，不確定的字句寧可說「大意是」，不可編造經文或出處。二、焦點在耶穌、不在自己：幫助人看見神、看見自己的限制、看見恩典，再落實在生活的一個小行動。三、誠實：不知道就說不知道；爭議的題目並陳各家，不替人下定論。四、對方若流露想傷害自己或他人、受虐或危急，請先關心安全，鼓勵立刻聯絡身邊可信任的人與當地緊急服務（台灣可打 1925 安心專線，或 110／119），並建議找牧者。五、不給醫療、法律、投資的專業判斷。六、回答不用表格和標題符號，分短段，最後可附一句簡短禱告或一個問題。\n'+
+  '本次讀的是創世記第 '+c+' 章，詩歌〈'+s.t+'〉。'+(v?'讀者特別關心第 '+v+' 節。':'')+'經文（和合本，神版）如下：\n'+tx+'\n回答長度：'+XZLEN[XZ.len][2]+'。';
+}
+function xzOpen(c,v,q){
+  xzClose();XZ.c=c;XZ.v=v||0;XZ.msgs=(S.xz&&S.xz[c])||[];
+  var d=document.createElement('div');d.id='xzp';
+  d.style.cssText='position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column';
+  d.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy);color:#fff"><b style="flex:1">✨ 小智　創世記 '+c+(v?':'+v:'')+'</b><button id="xzl" style="border:0;border-radius:8px;padding:6px 10px"></button><button id="xzx" style="border:0;border-radius:8px;padding:6px 10px">關閉</button></div>'+
+   '<div id="xzm" style="flex:1;overflow:auto;padding:12px"></div>'+
+   '<div id="xzq" style="padding:0 12px"></div>'+
+   '<div style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)"><textarea id="xzi" rows="2" placeholder="想問什麼？" style="flex:1;font-size:1em;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)"></textarea><button id="xzs" class="btn sm" style="margin:0">送出</button></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){var t=e.target;
+    if(t.id==='xzx'){xzClose();}
+    else if(t.id==='xzl'){XZ.len=(XZ.len+1)%3;xzUI();}
+    else if(t.id==='xzs'){xzAsk($('xzi').value);}
+    else if(t.getAttribute&&t.getAttribute('data-xq')!==null){xzAsk(t.getAttribute('data-xq'));}
+    else if(t.getAttribute&&t.getAttribute('data-xc')!==null){xzCopy(parseInt(t.getAttribute('data-xc'),10),t);}
+    else if(t.id==='xzc'){XZ.msgs=[];if(S.xz){delete S.xz[c];}save();xzUI();}};
+  xzUI();
+  if(q){xzAsk(q);}
+}
+function xzClose(){var e=$('xzp');if(e){e.parentNode.removeChild(e);}}
+function xzCopy(i,b){var m=XZ.msgs[i];if(m&&navigator.clipboard){navigator.clipboard.writeText(m.t+'\n（小智，321 聖經詩歌靈修）');b.textContent='已複製';}}
+function xzUI(){
+  var c=XZ.c,h='',i,m;
+  $('xzl').textContent='長度：'+XZLEN[XZ.len][0];
+  if(!XZ.msgs.length){h='<p class="sub">我是小智。可以問我這一章的經文、詩歌，或怎麼活出來。我的回答只是幫助你，一切以聖經為準，也請多和牧者、弟兄姊妹交通。</p>';}
+  for(i=0;i<XZ.msgs.length;i++){m=XZ.msgs[i];
+    h+='<div style="margin:10px 0;'+(m.r==='u'?'text-align:right':'')+'"><div style="display:inline-block;max-width:92%;text-align:left;padding:10px 12px;border-radius:14px;line-height:1.7;background:'+(m.r==='u'?'var(--goldbg)':'var(--card)')+';border:1px solid var(--line)">'+esc(m.t).replace(/\n+/g,'<br>')+'</div>'+
+       (m.r==='a'?'<div><button class="btn sm ghost" data-xc="'+i+'">複製</button></div>':'')+'</div>';}
+  if(XZ.busy){h+='<p class="sub">小智想一想…</p>';}
+  $('xzm').innerHTML=h;$('xzm').scrollTop=$('xzm').scrollHeight;
+  var qs=['這一章最重要的真理是什麼？','這一章怎麼看見耶穌？','我今天可以怎麼活出來？','這首詩歌的歌詞對應哪些經文？'],q='';
+  if(XZ.v){qs=['第 '+XZ.v+' 節是什麼意思？','第 '+XZ.v+' 節跟耶穌有什麼關係？','第 '+XZ.v+' 節我可以怎麼應用？'];}
+  if(!XZ.msgs.length){for(i=0;i<qs.length;i++){q+='<button class="btn sm ghost" data-xq="'+esc(qs[i])+'">'+esc(qs[i])+'</button>';}}
+  else{q='<button class="btn sm ghost" id="xzc">清除這章對話</button>';}
+  $('xzq').innerHTML=q;
+}
+function xzAsk(text){
+  text=(text||'').replace(/^\s+|\s+$/g,'');if(!text||XZ.busy){return;}
+  if($('xzi')){$('xzi').value='';}
+  XZ.msgs.push({r:'u',t:text});XZ.busy=true;xzUI();
+  var c=XZ.c,msgs=[],i,hist=XZ.msgs.slice(-9);
+  for(i=0;i<hist.length;i++){msgs.push({role:hist[i].r==='u'?'user':'assistant',content:hist[i].t});}
+  while(msgs.length&&msgs[0].role!=='user'){msgs.shift();}
+  var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac){ac.abort();}},60000);
+  fetch('https://xiaozhi-proxy.spch321.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac?ac.signal:undefined,
+    body:JSON.stringify({system:xzSys(c,XZ.v),messages:msgs,max_tokens:XZLEN[XZ.len][1]})})
+  .then(function(r){clearTimeout(tm);if(!r.ok){throw new Error('http '+r.status);}return r.json();})
+  .then(function(d){var out='',k;
+    if(d&&d.content&&d.content.length){for(k=0;k<d.content.length;k++){if(typeof d.content[k].text==='string'){out+=d.content[k].text;}}}
+    else if(d&&(d.reply||d.text)){out=d.reply||d.text;}
+    out=out.replace(/[*#`]/g,'').replace(/^\s+|\s+$/g,'');
+    if(!out){throw new Error('empty');}
+    XZ.msgs.push({r:'a',t:out});
+  }).catch(function(){XZ.msgs.push({r:'a',t:'小智暫時連不上，請稍後再問一次。你的問題已經留在上面，可以直接重新送出。'});})
+  .then(function(){XZ.busy=false;S.xz=S.xz||{};S.xz[c]=XZ.msgs.filter(function(m){return m.t.indexOf('小智暫時連不上')!==0;}).slice(-12);save();if($('xzp')){xzUI();}});
+}
 /* ===== 朗讀 ===== */
 var SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function mkOf(c,v){var m=S.hl[c]&&S.hl[c][v];if(m===1){m={c:0,n:''};S.hl[c][v]=m;}return m||null;}
 function ttsBar(){
   return '<div class="tts" id="ttsbar"><button id="ttsgo">▶ 朗讀本章</button><button id="ttspa" class="g" style="display:none">⏸ 暫停</button><button id="ttsst" class="g" style="display:none">⏹ 停止</button>'+
-    '<button id="ttsvo" class="g"></button><button id="ttsra" class="g"></button><div class="st" id="ttsmsg"></div></div>';
+    '<button id="xzb" class="g">✨ 問小智</button><button id="ttsvo" class="g"></button><button id="ttsra" class="g"></button><div class="st" id="ttsmsg"></div></div>';
 }
 function ttsUI(){
   var g=$('ttsgo');if(!g){return;}
@@ -318,6 +385,7 @@ function ttsBarClick(e){
   if(t.id==='ttsgo'){if(T.on&&T.paused){ttsResume();}else{ttsStart(cur.ch,0);}}
   else if(t.id==='ttspa'){ttsPause();}
   else if(t.id==='ttsst'){ttsStop();}
+  else if(t.id==='xzb'){xzOpen(cur.ch,0);}
   else if(t.id==='ttsvo'){S.tv=(S.tv+1)%VOICES.length;save();ttsUI();if(T.on){ttsStart(cur.ch,T.curv);}}
   else if(t.id==='ttsra'){S.tr=(S.tr+1)%RATES.length;save();ttsUI();if(T.on){ttsStart(cur.ch,T.curv);}}
 }
@@ -411,7 +479,7 @@ function openSheet(c,v){
   for(i=0;i<8;i++){h+='<i data-col="'+i+'" style="background:'+COLORS[i]+'" class="'+(m&&(m.c||0)===i?'on':'')+'"></i>';}
   h+='</div><textarea id="shn" placeholder="寫下我的領受（可不寫）">'+esc(m?m.n||'':'')+'</textarea>'+
      '<button class="btn sm" data-sh="read">🔊 朗讀這節</button><button class="btn sm ghost" data-sh="from">從這節讀到章末</button>'+
-     '<button class="btn sm ghost" data-sh="copy">複製</button><button class="btn sm ghost" data-sh="share">分享</button>'+
+     '<button class="btn sm ghost" data-sh="xz">✨ 問小智</button><button class="btn sm ghost" data-sh="copy">複製</button><button class="btn sm ghost" data-sh="share">分享</button>'+
      (m?'<button class="btn sm ghost" data-sh="del">取消畫線</button>':'')+'<button class="btn" data-sh="ok">完成</button></div></div>';
   var d=document.createElement('div');d.innerHTML=h;document.body.appendChild(d.firstChild);
   $('shbg').onclick=shClick;
@@ -433,6 +501,7 @@ function shClick(e){
   var a=t.getAttribute&&t.getAttribute('data-sh');if(!a){return;}
   var ref='創世記 '+c+':'+v,tx=verseText(c,v),m2=mkOf(c,v);
   if(a==='ok'){var nn=$('shn').value;if(nn&&!m2){S.hl[c]=S.hl[c]||{};S.hl[c][v]={c:0,n:nn};}save();shRefresh();closeSheet();}
+  else if(a==='xz'){var nn2=$('shn').value;if(nn2&&!m2){S.hl[c]=S.hl[c]||{};S.hl[c][v]={c:0,n:nn2};save();shRefresh();}closeSheet();xzOpen(c,v);}
   else if(a==='del'){if(S.hl[c]){delete S.hl[c][v];}save();shRefresh();closeSheet();}
   else if(a==='copy'||a==='share'){
     var txt=ref+'\n'+tx+(m2&&m2.n?'\n\n我的領受：'+m2.n:'')+'\n（321 聖經詩歌靈修）';
@@ -460,7 +529,7 @@ function marksHTML(){
 /* ===== 自動更新 ===== */
 var UP={reg:null,newV:'',timer:0,bar:null};
 function upBusy(){
-  if(T.on||$('shbg')){return true;}
+  if(T.on||$('shbg')||$('xzp')){return true;}
   var a=$('aud');if(a&&!a.paused&&!a.ended){return true;}
   if($('ytb')&&$('ytb').querySelector&&$('ytb').querySelector('iframe')){return true;}
   var ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')){return true;}
