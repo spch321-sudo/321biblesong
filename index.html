@@ -99,7 +99,7 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.1.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.2.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -110,7 +110,7 @@ function today(){var d=new Date();function p(n){return n<10?'0'+n:''+n;}return d
 function dayDiff(a,b){return Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000);}
 function applyLook(){document.documentElement.setAttribute('data-theme',S.theme);document.documentElement.style.setProperty('--fs',[16,18,21,24,27][S.fs]+'px');}
 function song(c){return BOOK.songs[c];}
-function status(c){var s=song(c);return s.yt?2:1;}
+function status(c){var s=song(c);return (s.yt||s.au)?2:1;}
 function doneCount(){var n=0;for(var k in S.done){n++;}return n;}
 function streak(){var days={},k;for(k in S.done){days[S.done[k].d]=1;}var t=today(),n=0,d=new Date();
   if(!days[t]){d.setDate(d.getDate()-1);}
@@ -140,7 +140,7 @@ function homeHTML(){
     '<button class="btn sm" data-ok="'+p.c+'" data-v="1">做了，感謝主</button><button class="btn sm ghost" data-ok="'+p.c+'" data-v="0">還沒，今天再做</button></div>';}
   h+='<div class="card"><p class="sub">第 '+s.al+' 輯《'+esc(s.an)+'》第 '+c+' 首</p><h2>〈'+esc(s.t)+'〉</h2><div class="quote">'+esc(s.q)+'<br><span class="sub">'+esc(s.ref)+'</span></div>'+
     '<p class="sub">六步：靜、讀、唱、想、行、禱，約 15–20 分鐘。</p><button class="btn" data-open="'+c+'">開始靈修</button>'+
-    (s.yt?'<button class="btn ghost" data-open="'+c+'" data-step="2">只聽這首詩歌</button>':'')+'</div>';
+    ((s.yt||s.au)?'<button class="btn ghost" data-open="'+c+'" data-step="2">只聽這首詩歌</button>':'')+'</div>';
   h+='<div class="card"><div class="stat"><div><b>'+doneCount()+'</b>已完成章數</div><div><b>'+streak()+'</b>連續天數</div><div><b>50</b>創世記共</div></div></div>';
   h+='<div class="card"><h2>國度321空中團契</h2><p class="sub">一個人靈修，一群人同行。歡迎回到小家，分享今天的領受。</p><a class="btn ghost" style="text-align:center;text-decoration:none" href="https://spch321-sudo.github.io/321fellowship/" target="_blank" rel="noopener">打開空中團契</a></div>';
   return h;
@@ -148,14 +148,14 @@ function homeHTML(){
 function bibleHTML(){
   var h='<div class="card"><h2>創世記</h2><p class="sub">點一章開始。亮起的是已完成的章。</p><div class="grid">',c;
   for(c=1;c<=50;c++){h+='<button class="s'+status(c)+(S.done[c]?' dn':'')+'" data-open="'+c+'">'+c+'<i></i></button>';}
-  h+='</div><p class="leg"><i style="background:#c00"></i>有詩歌影片<i style="background:var(--gold)"></i>只有歌詞</p>'+
+  h+='</div><p class="leg"><i style="background:#c00"></i>可聽詩歌<i style="background:var(--gold)"></i>只有歌詞</p>'+
      '<p class="sub">創世記 50 章都有完整靈修內容。其他書卷陸續加入。</p></div>';
   return h;
 }
 function songsHTML(){
   var h='',a,c,names=['','起初','蒙召','應許之子','以色列','神的美意'];
   for(a=1;a<=5;a++){h+='<div class="card"><p class="sub">創世記詩歌專輯 第 '+a+' 輯</p><h2>《'+names[a]+'》</h2>';
-    for(c=(a-1)*10+1;c<=a*10;c++){var s=song(c);h+='<div class="row" data-open="'+c+'" data-step="2"><div class="n">'+c+'</div><div class="t">'+esc(s.t)+'<small>'+esc(s.ref)+(s.yt?'　▶ 影片':'　歌詞')+'</small></div></div>';}
+    for(c=(a-1)*10+1;c<=a*10;c++){var s=song(c);h+='<div class="row" data-open="'+c+'" data-step="2"><div class="n">'+c+'</div><div class="t">'+esc(s.t)+'<small>'+esc(s.ref)+(s.yt?'　▶ 影片':'')+(s.au?'　♪ 音檔':'')+(!s.yt&&!s.au?'　歌詞':'')+'</small></div></div>';}
     h+='</div>';}
   return h;
 }
@@ -201,7 +201,8 @@ function devoHTML(){
   else if(st===1){h+='<div class="card"><h2>讀：創世記 '+c+' 章</h2><p class="sub">金色底的是本章主題經文。點一節可以畫線。</p>'+scHTML(c)+'<button class="btn" data-step="2">讀完了，來唱詩歌</button></div>';}
   else if(st===2){h+='<div class="card"><p class="sub">第 '+s.al+' 輯《'+esc(s.an)+'》第 '+c+' 首</p><h2>唱：〈'+esc(s.t)+'〉</h2>';
     if(s.yt){h+='<div class="yt" id="ytb"><img src="https://i.ytimg.com/vi/'+s.yt+'/hqdefault.jpg" alt=""><button id="ytp"><span>▶ 播放詩歌</span></button></div><p class="sub"><a href="https://youtu.be/'+s.yt+'" target="_blank" rel="noopener">在 YouTube 開啟</a></p>';}
-    else{h+='<p class="sub">這一章的詩歌影片還在製作中，先讀歌詞。</p>';}
+    else if(!s.au){h+='<p class="sub">這一章的詩歌影片還在製作中，先讀歌詞。</p>';}
+    if(s.au){h+='<p class="sub" style="margin:6px 0 2px">'+(s.yt?'看不到影片時，可以直接聽音檔：':'聽這首詩歌：')+'</p><audio id="aud" controls preload="none" src="'+s.au+'" style="width:100%;margin:0 0 12px"></audio>';}
     h+=lyHTML(s)+mapHTML(s,c)+(dv?'<button class="btn" data-step="3">唱完了，來默想</button>':'<p class="sub">這一章的靈修內容製作中。</p>')+'</div>';}
   else if(st===3){h+='<div class="card"><h2>想：默想</h2>';for(i=0;i<dv.essay.length;i++){h+='<p>'+esc(dv.essay[i])+'</p>';}
     var labs=['看見神','看見自己','看見恩典'];
