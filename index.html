@@ -123,7 +123,7 @@ a{color:var(--gold)}
 <script src="data/sc.js"></script>
 <script>
 (function(){
-var VER='1.6.3', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.7.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -313,6 +313,12 @@ function bindCommon(){
     if(t.id==='exp'){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S));a.download='321biblesong-'+today()+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);return;}
     if(t.id==='imp'){$('impf').click();return;}
     if(t.id==='lgtc'||t.id==='lgsc'){S.lang=t.id==='lgsc'?'sc':'tc';save();langApply();render();return;}
+    var mx=/^(xsc|xsa|xsd)_(\d+)$/.exec(t.id||'');
+    if(mx){var xi=parseInt(mx[2],10),xo=(S.xzs||[])[xi];if(!xo){return;}
+      if(mx[1]==='xsc'){if(navigator.clipboard){navigator.clipboard.writeText((xo.q?'問：'+xo.q+'\n':'')+xo.a+'\n（小智，321 聖經詩歌靈修）');t.textContent='已複製';}}
+      else if(mx[1]==='xsa'){xzOpen(xo.c,xo.v||0);}
+      else if(confirm('刪除這則收藏？')){S.xzs.splice(xi,1);save();render();}
+      return;}
     if(t.id==='upchk'){$('upmsg').textContent='檢查中…';upCheck(true,function(m){var e2=$('upmsg');if(e2){e2.textContent=m;}});return;}
     if(t.id==='upfor'){if(confirm('會重新載入最新版，你的紀錄不會消失。要繼續嗎？')){upForce();}return;}
   };
@@ -337,7 +343,7 @@ function xzOpen(c,v,q){
   xzClose();XZ.c=c;XZ.v=v||0;XZ.msgs=(S.xz&&S.xz[c])||[];
   var d=document.createElement('div');d.id='xzp';
   d.style.cssText='position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column';
-  d.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--navy);color:#fff"><b style="flex:1">✨ 小智　創世記 '+c+(v?':'+v:'')+'</b><button id="xzl" style="border:0;border-radius:8px;padding:6px 10px"></button><button id="xzx" style="border:0;border-radius:8px;padding:6px 10px">關閉</button></div>'+
+  d.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--navy);color:#fff"><button id="xzx" style="border:0;border-radius:8px;padding:6px 10px;font-weight:700">‹ 返回</button><b style="flex:1">✨ 小智　創世記 '+c+(v?':'+v:'')+'</b><button id="xzl" style="border:0;border-radius:8px;padding:6px 10px"></button></div>'+
    '<div id="xzm" style="flex:1;overflow:auto;padding:12px"></div>'+
    '<div id="xzq" style="padding:0 12px"></div>'+
    '<div style="display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)"><textarea id="xzi" rows="2" placeholder="想問什麼？" style="flex:1;font-size:1em;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)"></textarea><button id="xzs" class="btn sm" style="margin:0">送出</button></div>';
@@ -347,12 +353,26 @@ function xzOpen(c,v,q){
     else if(t.id==='xzl'){XZ.len=(XZ.len+1)%3;xzUI();}
     else if(t.id==='xzs'){xzAsk($('xzi').value);}
     else if(t.getAttribute&&t.getAttribute('data-xq')!==null){xzAsk(t.getAttribute('data-xq'));}
-    else if(t.getAttribute&&t.getAttribute('data-xc')!==null){xzCopy(parseInt(t.getAttribute('data-xc'),10),t);}
+    else if(t.getAttribute&&t.getAttribute('data-xa')){xzAct(t.getAttribute('data-xa'),parseInt(t.getAttribute('data-xi'),10),t);}
+    else if(t.id==='xzsp'){ttsStop();xzUI();}
     else if(t.id==='xzc'){XZ.msgs=[];if(S.xz){delete S.xz[c];}save();xzUI();}};
   xzUI();
   if(q){xzAsk(q);}
 }
-function xzClose(){var e=$('xzp');if(e){e.parentNode.removeChild(e);}}
+function xzClose(){if(T.on&&T.xz){ttsStop();}var e=$('xzp');if(e){e.parentNode.removeChild(e);}}
+function xzSave(){S.xz=S.xz||{};S.xz[XZ.c]=XZ.msgs.filter(function(m){return m.t.indexOf('小智暫時連不上')!==0;}).slice(-12);save();}
+function xzAct(a,i,b){
+  var m=XZ.msgs[i];if(!m){return;}
+  var q=(i>0&&XZ.msgs[i-1].r==='u')?XZ.msgs[i-1].t:'';
+  if(a==='copy'){xzCopy(i,b);return;}
+  if(a==='save'){S.xzs=S.xzs||[];
+    if(m.s){m.s=0;S.xzs=S.xzs.filter(function(x){return !(x.c===XZ.c&&x.a===m.t);});}
+    else{m.s=1;S.xzs.push({c:XZ.c,v:XZ.v,q:q,a:m.t,d:today()});}
+    xzSave();save();xzUI();return;}
+  if(a==='read'){ttsStartText(m.t);T.xz=1;xzUI();return;}
+  if(a==='del'){if(confirm('刪除這則問答？（已儲存的收藏不會被刪）')){XZ.msgs.splice(q?i-1:i,q?2:1);xzSave();xzUI();}return;}
+  if(a==='redo'){if(!q||XZ.busy){return;}XZ.msgs.splice(i-1,2);xzSave();xzAsk(q);return;}
+}
 function xzCopy(i,b){var m=XZ.msgs[i];if(m&&navigator.clipboard){navigator.clipboard.writeText(m.t+'\n（小智，321 聖經詩歌靈修）');b.textContent='已複製';}}
 function xzUI(){
   var c=XZ.c,h='',i,m;
@@ -360,13 +380,13 @@ function xzUI(){
   if(!XZ.msgs.length){h='<p class="sub">我是小智。可以問我這一章的經文、詩歌，或怎麼活出來。我的回答只是幫助你，一切以聖經為準，也請多和牧者、弟兄姊妹交通。</p>';}
   for(i=0;i<XZ.msgs.length;i++){m=XZ.msgs[i];
     h+='<div style="margin:10px 0;'+(m.r==='u'?'text-align:right':'')+'"><div style="display:inline-block;max-width:92%;text-align:left;padding:10px 12px;border-radius:14px;line-height:1.7;background:'+(m.r==='u'?'var(--goldbg)':'var(--card)')+';border:1px solid var(--line)">'+esc(m.t).replace(/\n+/g,'<br>')+'</div>'+
-       (m.r==='a'?'<div><button class="btn sm ghost" data-xc="'+i+'">複製</button></div>':'')+'</div>';}
+       (m.r==='a'?'<div><button class="btn sm ghost" data-xa="copy" data-xi="'+i+'">複製</button><button class="btn sm ghost" data-xa="save" data-xi="'+i+'">'+(m.s?'★ 已儲存':'☆ 儲存')+'</button><button class="btn sm ghost" data-xa="read" data-xi="'+i+'">🔊 朗讀</button>'+(m.t.indexOf('小智暫時連不上')===0?'':'<button class="btn sm ghost" data-xa="redo" data-xi="'+i+'">重答</button>')+'<button class="btn sm ghost" data-xa="del" data-xi="'+i+'">刪除</button></div>':'')+'</div>';}
   if(XZ.busy){h+='<p class="sub">小智想一想…</p>';}
   $('xzm').innerHTML=h;$('xzm').scrollTop=$('xzm').scrollHeight;
   var qs=['這一章最重要的真理是什麼？','這一章怎麼看見耶穌？','我今天可以怎麼活出來？','這首詩歌的歌詞對應哪些經文？'],q='';
   if(XZ.v){qs=['第 '+XZ.v+' 節是什麼意思？','第 '+XZ.v+' 節跟耶穌有什麼關係？','第 '+XZ.v+' 節我可以怎麼應用？'];}
   if(!XZ.msgs.length){for(i=0;i<qs.length;i++){q+='<button class="btn sm ghost" data-xq="'+esc(qs[i])+'">'+esc(qs[i])+'</button>';}}
-  else{q='<button class="btn sm ghost" id="xzc">清除這章對話</button>';}
+  else{q=(T.on&&T.xz?'<button class="btn sm" id="xzsp">⏹ 停止朗讀</button>':'')+'<button class="btn sm ghost" id="xzc">清除這章對話</button>';}
   $('xzq').innerHTML=q;
 }
 function xzAsk(text){
@@ -387,7 +407,7 @@ function xzAsk(text){
     if(!out){throw new Error('empty');}
     XZ.msgs.push({r:'a',t:out});
   }).catch(function(){XZ.msgs.push({r:'a',t:'小智暫時連不上，請稍後再問一次。你的問題已經留在上面，可以直接重新送出。'});})
-  .then(function(){XZ.busy=false;S.xz=S.xz||{};S.xz[c]=XZ.msgs.filter(function(m){return m.t.indexOf('小智暫時連不上')!==0;}).slice(-12);save();if($('xzp')){xzUI();}});
+  .then(function(){XZ.busy=false;xzSave();if($('xzp')){xzUI();}});
 }
 /* ===== 經文美圖 ===== */
 var CD={c:0,v:0,v2:0,bg:0,note:0,cv:null,img:null},CDBG=[['晨光',['#fff1c2','#f2b65a']],['夜空',['#14204a','#3a4a8c']],['草原',['#e4f3d0','#7fb77e']],['海天',['#d6ecfa','#5b9bd5']],['黃昏',['#ffd9c2','#c9626b']],['聖經封面','img']];
@@ -490,6 +510,15 @@ function ttsStart(c,fromV,only){
   ttsUI();ttsMsg('準備朗讀…');ttsPlay(k,T.gen);
   ttsMedia();
 }
+function ttsStartText(txt){
+  ttsStop(true);
+  var a=ttsAudio();try{a.src=SIL;var pr=a.play();if(pr&&pr.catch){pr.catch(function(){});}}catch(e){}
+  var ps=txt.replace(/\s+/g,' ').match(/[^。；？！\n]+[。；？！]?/g)||[txt],out=[],cur2='',j;
+  for(j=0;j<ps.length;j++){if((cur2+ps[j]).length>110&&cur2){out.push({v:0,t:cur2});cur2='';}cur2+=ps[j];}
+  if(cur2){out.push({v:0,t:cur2});}
+  T.items=out;T.ch=XZ.c;T.on=true;T.paused=false;T.cache={};T.gen=++TG;T.xz=1;
+  ttsUI();ttsPlay(0,T.gen);ttsMedia();
+}
 function ttsFetch(i){
   var it=T.items[i];if(!it){return Promise.resolve(null);}
   var key=S.tv+'|'+S.tr+'|'+it.t;if(T.cache[key]!==undefined){return T.cache[key];}
@@ -507,7 +536,7 @@ function ttsShow(v){
 }
 function ttsPlay(i,gen){
   if(!T.on||gen!==T.gen){return;}
-  if(i>=T.items.length){ttsStop();ttsMsg('這一章讀完了。');return;}
+  if(i>=T.items.length){var wasx=T.xz;ttsStop();ttsMsg('這一章讀完了。');if(wasx&&$('xzp')){xzUI();}return;}
   T.idx=i;ttsShow(T.items[i].v);
   var j;for(j=i+1;j<=i+2;j++){ttsFetch(j);}
   Promise.resolve(ttsFetch(i)).then(function(url){
@@ -537,7 +566,7 @@ function ttsResume(){
   if(!T.on){return;}T.paused=false;ttsUI();T.gen=++TG;ttsPlay(T.pend!=null?T.pend:T.idx,T.gen);
 }
 function ttsStop(quiet){
-  var was=T.on;T.on=false;T.paused=false;TG++;
+  var was=T.on;T.on=false;T.paused=false;T.xz=0;TG++;
   var a=TA;if(a){try{a.onended=null;a.onerror=null;a.pause();}catch(e){}}
   try{if(window.speechSynthesis){speechSynthesis.cancel();}}catch(e){}
   var o=document.querySelectorAll('.v.rd'),i;for(i=0;i<o.length;i++){o[i].className=o[i].className.replace(' rd','');}
@@ -597,6 +626,14 @@ function shClick(e){
     if(a==='read'){ttsStart(c,v,v);}else{ttsStart(c,v);}
   }
 }
+function xzsHTML(){
+  var a=S.xzs||[],h='',i;
+  if(!a.length){return '<div class="card"><h2>小智收藏</h2><p class="sub">在小智的回答下按「☆ 儲存」，就會收在這裡。</p></div>';}
+  for(i=a.length-1;i>=0;i--){var x=a[i];
+    h+='<details><summary>'+esc(x.d)+'　創世記 '+x.c+(x.v?':'+x.v:'')+'　'+esc((x.q||'').slice(0,18))+'</summary>'+(x.q?'<p class="sub">問：'+esc(x.q)+'</p>':'')+'<p>'+esc(x.a).replace(/\n+/g,'<br>')+'</p>'+
+      '<button class="btn sm ghost" id="xsc_'+i+'">複製</button><button class="btn sm ghost" id="xsa_'+i+'">再問小智</button><button class="btn sm ghost" id="xsd_'+i+'">刪除</button></details>';}
+  return '<div class="card"><h2>小智收藏（'+a.length+'）</h2>'+h+'</div>';
+}
 function marksHTML(){
   var h='',cs=[],k,i,n=0;
   for(k in S.hl){cs.push(parseInt(k,10));}cs.sort(function(a,b){return a-b;});
@@ -606,8 +643,8 @@ function marksHTML(){
     var j;for(j=0;j<vs.length;j++){var m=mkOf(c,vs[j]);n++;
       h+='<p style="margin:8px 0"><span class="v hl c'+(m.c||0)+'" style="padding:2px 4px"><b>'+c+':'+vs[j]+'</b> '+esc(verseText(c,vs[j]))+'</span>'+(m.n?'<br><span class="sub">✎ '+esc(m.n)+'</span>':'')+'</p>';}
     h+='<button class="btn sm ghost" data-open="'+c+'" data-step="1">再讀這一章</button></details>';}
-  if(!n){return '<div class="card"><h2>畫線與領受</h2><p class="sub">在「讀」的畫面點一節經文，就能畫線、寫下領受。</p></div>';}
-  return '<div class="card"><h2>畫線與領受（'+n+'）</h2>'+h+'</div>';
+  if(!n){return xzsHTML()+'<div class="card"><h2>畫線與領受</h2><p class="sub">在「讀」的畫面點一節經文，就能畫線、寫下領受。</p></div>';}
+  return xzsHTML()+'<div class="card"><h2>畫線與領受（'+n+'）</h2>'+h+'</div>';
 }
 
 /* ===== 自動更新 ===== */
