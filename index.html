@@ -52,17 +52,17 @@ html[data-theme="dark"] .btn{background:#f0c24a;color:#14204a}
 .v.nt:after{content:'✎';font-size:.7em;color:var(--gold);margin-left:2px}
 .v.rd{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;background:var(--goldbg)}
 .v .en{display:block;font-size:.82em;color:var(--sub);line-height:1.5;margin:2px 0 8px;font-family:Georgia,serif}
-#cdbg{position:fixed;inset:0;z-index:92;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:10px}
+#cdbg{position:fixed;inset:0;z-index:92;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom))}
 #cdbg canvas{width:min(92vw,420px);height:auto;border-radius:10px;margin:6px 0}
 #cdbg .bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:460px}
 #cdbg .bar button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;font-size:.95em;background:#e8c26a;color:#14204a}
-.tts{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tts{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tts button{border:0;border-radius:10px;background:var(--navy);color:#fff;font-size:.95em;font-weight:700;padding:9px 12px}
 html[data-theme="dark"] .tts button{background:#f0c24a;color:#14204a}
 .tts button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .tts .st{flex:1 0 100%;font-size:.8em;color:var(--sub)}
 #shbg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90;display:flex;align-items:flex-end}
-#sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px 22px}
+#sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(22px + env(safe-area-inset-bottom))}
 #sheet .vt{border-left:4px solid var(--gold);background:var(--goldbg);padding:8px 10px;border-radius:0 10px 10px 0;margin:6px 0 10px}
 #sheet .sw{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 #sheet .sw i{width:36px;height:36px;border-radius:50%;border:3px solid transparent;display:block}
@@ -123,7 +123,7 @@ a{color:var(--gold)}
 <script src="data/sc.js"></script>
 <script>
 (function(){
-var VER='1.6.2', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.6.3', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -337,10 +337,10 @@ function xzOpen(c,v,q){
   xzClose();XZ.c=c;XZ.v=v||0;XZ.msgs=(S.xz&&S.xz[c])||[];
   var d=document.createElement('div');d.id='xzp';
   d.style.cssText='position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column';
-  d.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy);color:#fff"><b style="flex:1">✨ 小智　創世記 '+c+(v?':'+v:'')+'</b><button id="xzl" style="border:0;border-radius:8px;padding:6px 10px"></button><button id="xzx" style="border:0;border-radius:8px;padding:6px 10px">關閉</button></div>'+
+  d.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--navy);color:#fff"><b style="flex:1">✨ 小智　創世記 '+c+(v?':'+v:'')+'</b><button id="xzl" style="border:0;border-radius:8px;padding:6px 10px"></button><button id="xzx" style="border:0;border-radius:8px;padding:6px 10px">關閉</button></div>'+
    '<div id="xzm" style="flex:1;overflow:auto;padding:12px"></div>'+
    '<div id="xzq" style="padding:0 12px"></div>'+
-   '<div style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)"><textarea id="xzi" rows="2" placeholder="想問什麼？" style="flex:1;font-size:1em;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)"></textarea><button id="xzs" class="btn sm" style="margin:0">送出</button></div>';
+   '<div style="display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)"><textarea id="xzi" rows="2" placeholder="想問什麼？" style="flex:1;font-size:1em;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)"></textarea><button id="xzs" class="btn sm" style="margin:0">送出</button></div>';
   document.body.appendChild(d);
   d.onclick=function(e){var t=e.target;
     if(t.id==='xzx'){xzClose();}
@@ -628,7 +628,7 @@ function upGuard(){
 }
 function upShowBar(v){
   if(!UP.bar){UP.bar=document.createElement('div');UP.bar.id='upbar';
-    UP.bar.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#14204a;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
+    UP.bar.style.cssText='position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:99;background:#14204a;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
     UP.bar.innerHTML='<span style="flex:1">有新版本 <b id="upv"></b>。等你播放或輸入告一段落，會自動更新。</span><button id="upgo" style="background:#e8c26a;color:#14204a;border:0;border-radius:8px;padding:8px 12px;font-weight:bold;font-size:15px">現在更新</button>';
     document.body.appendChild(UP.bar);
     $('upgo').onclick=function(){upApply(true);};}
