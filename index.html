@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>321 聖經詩歌靈修</title>
+<meta name="description" content="每天一章：讀經文、聽詩歌、默想、行動、禱告。">
+<meta name="theme-color" content="#14204a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="聖經詩歌靈修">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#f7f4ec;--card:#fff;--ink:#22263a;--sub:#6a6f85;--line:#e4dfd0;--navy:#14204a;--gold:#b8860b;--goldbg:#fff3c9;--ok:#2e7d4f;--fs:18px}
+html[data-theme="dark"]{--bg:#0f1530;--card:#1a2247;--ink:#eef0fa;--sub:#a9b0cf;--line:#2b3566;--navy:#0b1026;--gold:#f0c24a;--goldbg:#4a3d10;--ok:#6fd39b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.75}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header img{width:34px;height:34px;border-radius:8px}
+header h1{font-size:1.05em;margin:0;font-weight:700;flex:1}
+header button{background:none;border:0;color:#ffe08a;font-size:.95em;padding:6px 8px}
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:10px 0 8px;font-size:.8em;color:var(--sub)}
+nav button b{display:block;font-size:1.5em;line-height:1.2;font-weight:400}
+nav button.on{color:var(--gold);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.card h2{margin:0 0 6px;font-size:1.15em}
+.card h3{margin:14px 0 6px;font-size:1em;color:var(--gold)}
+.sub{color:var(--sub);font-size:.88em}
+.quote{border-left:4px solid var(--gold);background:var(--goldbg);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:1.05em;font-weight:700;padding:14px;margin:12px 0 0}
+html[data-theme="dark"] .btn{background:#f0c24a;color:#14204a}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:.9em;margin:6px 8px 0 0}
+.dots{display:flex;gap:4px;margin:0 0 12px}
+.dots button{flex:1;border:0;background:var(--line);color:var(--sub);border-radius:10px;padding:8px 0;font-size:.95em}
+.dots button.on{background:var(--gold);color:#fff;font-weight:700}
+.dots button.dn{background:var(--goldbg);color:var(--gold)}
+.sc p{margin:0 0 12px;text-indent:0}
+.sc h4{margin:16px 0 6px;color:var(--gold);font-size:.95em}
+.v{border-radius:6px;padding:1px 0}
+.v sup{color:var(--gold);font-size:.62em;margin:0 3px 0 2px;font-weight:700}
+.v.th{background:var(--goldbg)}
+.v.hl{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.v.fl{animation:fl 1.6s}
+@keyframes fl{0%,60%{background:#ffd54a}100%{background:transparent}}
+.ly{white-space:pre-line;margin:0 0 12px}
+.ly .lab{display:block;color:var(--sub);font-size:.8em;margin-bottom:2px}
+.ly.ch{border-left:4px solid var(--gold);padding-left:12px;font-weight:700}
+.yt{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;margin:0 0 10px}
+.yt iframe,.yt img,.yt button{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+.yt img{object-fit:cover;opacity:.8}
+.yt button{background:rgba(0,0,0,.25);color:#fff;font-size:1.1em;font-weight:700}
+.yt button span{display:inline-block;background:#c00;border-radius:14px;padding:8px 22px}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0 12px}
+textarea{min-height:84px;resize:vertical}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0;background:var(--bg)}
+summary{font-weight:700;color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:.88em}
+td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+td a{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 0;font-size:1em;position:relative}
+.grid button i{position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.grid button.s2 i{background:#c00}.grid button.s1 i{background:var(--gold)}
+.grid button.dn{background:var(--goldbg);border-color:var(--gold);font-weight:700}
+.leg{font-size:.8em;color:var(--sub);margin:10px 0}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .n{width:2.2em;height:2.2em;border-radius:50%;background:var(--goldbg);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;font-size:.9em}
+.row .t{flex:1}
+.row .t small{display:block;color:var(--sub)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit}
+.opt.y{border-color:var(--ok);color:var(--ok);font-weight:700}.opt.x{opacity:.45;text-decoration:line-through}
+.stat{display:flex;gap:10px}.stat div{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:10px 4px}
+.stat b{display:block;font-size:1.5em;color:var(--gold)}
+.hero{border-radius:16px;overflow:hidden;margin:0 0 14px;position:relative;background:#14204a;color:#fff}
+.hero img{display:block;width:100%;height:150px;object-fit:cover;object-position:center 76%;opacity:.7}
+.hero div{position:absolute;left:16px;right:16px;bottom:12px}
+.hero h2{margin:0;font-size:1.25em;text-shadow:0 1px 6px #000}
+.hero p{margin:0;font-size:.85em;text-shadow:0 1px 6px #000}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><img src="icons/icon-192.png" alt=""><h1 id="hd">321 聖經詩歌靈修</h1><button id="back" style="display:none">返回</button></header>
+<main id="view"></main>
+<nav id="nav">
+<button data-t="home"><b>☀</b>今天</button>
+<button data-t="bible"><b>📖</b>聖經</button>
+<button data-t="songs"><b>♪</b>詩歌</button>
+<button data-t="me"><b>☺</b>我的</button>
+</nav>
+<script src="data/gen.js"></script>
+<script>
+(function(){
+var VER='1.0.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0};
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var view=document.getElementById('view'), cur={tab:'home',ch:0,step:0};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function $(id){return document.getElementById(id);}
+function today(){var d=new Date();function p(n){return n<10?'0'+n:''+n;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function dayDiff(a,b){return Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000);}
+function applyLook(){document.documentElement.setAttribute('data-theme',S.theme);document.documentElement.style.setProperty('--fs',[16,18,21,24,27][S.fs]+'px');}
+function song(c){return BOOK.songs[c];}
+function status(c){var s=song(c);return s.yt?2:1;}
+function doneCount(){var n=0;for(var k in S.done){n++;}return n;}
+function streak(){var days={},k;for(k in S.done){days[S.done[k].d]=1;}var t=today(),n=0,d=new Date();
+  if(!days[t]){d.setDate(d.getDate()-1);}
+  for(;;){var p=function(x){return x<10?'0'+x:''+x;};var key=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());if(days[key]){n++;d.setDate(d.getDate()-1);}else{break;}}
+  return n;}
+function nextCh(){var c;for(c=1;c<=50;c++){if(song(c).dv&&!S.done[c]){return c;}}for(c=1;c<=50;c++){if(!S.done[c]){return c;}}return 1;}
+function pendingAct(){var best=null,k;for(k in S.done){var r=S.done[k];if(r.act&&r.ok==null&&(r.ask||r.d)!==today()){if(!best||r.d>best.r.d){best={c:k,r:r};}}}return best;}
+
+function setTab(t){cur.tab=t;cur.ch=0;render();}
+function open(c,step){cur.ch=c;cur.step=step||0;render();window.scrollTo(0,0);}
+function render(){
+  var bs=document.getElementById('nav').getElementsByTagName('button'),i;
+  for(i=0;i<bs.length;i++){bs[i].className=(bs[i].getAttribute('data-t')===cur.tab&&!cur.ch)?'on':'';}
+  $('back').style.display=cur.ch?'':'none';
+  $('hd').innerHTML=cur.ch?('創世記 '+cur.ch+'　'+esc(song(cur.ch).t)):'321 聖經詩歌靈修';
+  if(cur.ch){view.innerHTML=devoHTML();bindDevo();return;}
+  if(cur.tab==='home'){view.innerHTML=homeHTML();}
+  else if(cur.tab==='bible'){view.innerHTML=bibleHTML();}
+  else if(cur.tab==='songs'){view.innerHTML=songsHTML();}
+  else{view.innerHTML=meHTML();}
+  bindCommon();
+}
+function homeHTML(){
+  var c=nextCh(),s=song(c),h='',p=pendingAct();
+  h+='<div class="hero"><img src="icons/cover.jpg" alt=""><div><p>把真理唱進心裡，把基督活出來</p><h2>今天：創世記 '+c+' 章</h2></div></div>';
+  if(p){h+='<div class="card"><h2>昨天的行動</h2><p class="sub">創世記 '+p.c+' 章'+(p.r.who?'　對象：'+esc(p.r.who):'')+'</p><p>'+esc(p.r.act)+'</p>'+
+    '<button class="btn sm" data-ok="'+p.c+'" data-v="1">做了，感謝主</button><button class="btn sm ghost" data-ok="'+p.c+'" data-v="0">還沒，今天再做</button></div>';}
+  h+='<div class="card"><p class="sub">第 '+s.al+' 輯《'+esc(s.an)+'》第 '+c+' 首</p><h2>〈'+esc(s.t)+'〉</h2><div class="quote">'+esc(s.q)+'<br><span class="sub">'+esc(s.ref)+'</span></div>'+
+    '<p class="sub">六步：靜、讀、唱、想、行、禱，約 15–20 分鐘。</p><button class="btn" data-open="'+c+'">開始靈修</button>'+
+    (s.yt?'<button class="btn ghost" data-open="'+c+'" data-step="2">只聽這首詩歌</button>':'')+'</div>';
+  h+='<div class="card"><div class="stat"><div><b>'+doneCount()+'</b>已完成章數</div><div><b>'+streak()+'</b>連續天數</div><div><b>50</b>創世記共</div></div></div>';
+  h+='<div class="card"><h2>國度321空中團契</h2><p class="sub">一個人靈修，一群人同行。歡迎回到小家，分享今天的領受。</p><a class="btn ghost" style="text-align:center;text-decoration:none" href="https://spch321-sudo.github.io/321fellowship/" target="_blank" rel="noopener">打開空中團契</a></div>';
+  return h;
+}
+function bibleHTML(){
+  var h='<div class="card"><h2>創世記</h2><p class="sub">點一章開始。亮起的是已完成的章。</p><div class="grid">',c;
+  for(c=1;c<=50;c++){h+='<button class="s'+status(c)+(S.done[c]?' dn':'')+'" data-open="'+c+'">'+c+'<i></i></button>';}
+  h+='</div><p class="leg"><i style="background:#c00"></i>有詩歌影片<i style="background:var(--gold)"></i>只有歌詞</p>'+
+     '<p class="sub">第 1–10 章有完整靈修內容；第 11–50 章目前可讀經文與歌詞，靈修內容製作中。其他書卷陸續加入。</p></div>';
+  return h;
+}
+function songsHTML(){
+  var h='',a,c,names=['','起初','蒙召','應許之子','以色列','神的美意'];
+  for(a=1;a<=5;a++){h+='<div class="card"><p class="sub">創世記詩歌專輯 第 '+a+' 輯</p><h2>《'+names[a]+'》</h2>';
+    for(c=(a-1)*10+1;c<=a*10;c++){var s=song(c);h+='<div class="row" data-open="'+c+'" data-step="2"><div class="n">'+c+'</div><div class="t">'+esc(s.t)+'<small>'+esc(s.ref)+(s.yt?'　▶ 影片':'　歌詞')+'</small></div></div>';}
+    h+='</div>';}
+  return h;
+}
+function meHTML(){
+  var h='<div class="card"><h2>靈修紀錄</h2>',ks=[],k,i;
+  for(k in S.done){ks.push(k);} ks.sort(function(a,b){return S.done[b].d<S.done[a].d?-1:(S.done[b].d>S.done[a].d?1:b-a);});
+  if(!ks.length){h+='<p class="sub">還沒有紀錄。完成第一章之後，這裡會留下你的領受與行動。</p>';}
+  for(i=0;i<ks.length;i++){var r=S.done[ks[i]],n=S.notes[ks[i]]||[];
+    h+='<details><summary>'+esc(r.d)+'　創世記 '+ks[i]+' 章〈'+esc(song(ks[i]).t)+'〉</summary>';
+    if(n[0]||n[1]||n[2]){h+='<p class="sub">我的領受</p>'+(n[0]?'<p>'+esc(n[0])+'</p>':'')+(n[1]?'<p>'+esc(n[1])+'</p>':'')+(n[2]?'<p>'+esc(n[2])+'</p>':'');}
+    if(r.act){h+='<p class="sub">920 行動'+(r.who?'（'+esc(r.who)+'）':'')+(r.ok===1?'　已完成':'')+'</p><p>'+esc(r.act)+'</p>';}
+    h+='<button class="btn sm ghost" data-open="'+ks[i]+'">再讀這一章</button></details>';}
+  h+='</div><div class="card"><h2>設定</h2><h3>字的大小</h3><button class="btn sm ghost" id="fsm">小一點</button><button class="btn sm ghost" id="fsp">大一點</button>'+
+     '<h3>畫面</h3><button class="btn sm ghost" id="thm">'+(S.theme==='dark'?'改成淺色':'改成深色')+'</button>'+
+     '<h3>我的資料</h3><p class="sub">紀錄只存在這支手機裡。換手機前請先匯出。</p><button class="btn sm ghost" id="exp">匯出</button><button class="btn sm ghost" id="imp">匯入</button><input type="file" id="impf" accept=".json,application/json" style="display:none"></div>'+
+     '<div class="card"><h2>關於</h2><p class="sub">321 聖經詩歌靈修　版本 '+VER+'<br>經文：和合本。詩歌：創世記詩歌專輯，國度321心靈加油站。</p></div>';
+  return h;
+}
+function scHTML(c){
+  var items=BOOK.ch[c],s=song(c),h='<div class="sc">',open=false,i,marks=S.hl[c]||{};
+  for(i=0;i<items.length;i++){var it=items[i];
+    if(it[0]==='h'){if(open){h+='</p>';open=false;}h+='<h4>'+esc(it[1])+'</h4>';}
+    else if(it[0]==='p'){if(open){h+='</p>';open=false;}}
+    else{if(!open){h+='<p>';open=true;}
+      h+='<span class="v'+(it[0]===s.tv?' th':'')+(marks[it[0]]?' hl':'')+'" id="v'+it[0]+'" data-v="'+it[0]+'"><sup>'+it[0]+'</sup>'+esc(it[1])+'</span>';}}
+  if(open){h+='</p>';}
+  return h+'</div>';
+}
+function lyHTML(s){var h='',i;for(i=0;i<s.ly.length;i++){var sec=s.ly[i];h+='<div class="ly'+(sec[0]==='副歌'?' ch':'')+'">'+(sec[0]?'<span class="lab">'+sec[0]+'</span>':'')+esc(sec[1].join('\n'))+'</div>';}return h;}
+function chorus(s){var i;for(i=0;i<s.ly.length;i++){if(s.ly[i][0]==='副歌'){return s.ly[i][1];}}return s.ly[0][1];}
+function mapHTML(s,c){var h='<details><summary>歌詞與經文對照</summary><table>',i;
+  for(i=0;i<s.map.length;i++){var m=s.map[i],ref=esc(m[1]),mm=/^創 (\d+):(\d+)/.exec(m[1]);
+    if(mm&&parseInt(mm[1],10)===c){ref='<a href="#" data-jump="'+mm[2]+'">'+ref+'</a>';}
+    h+='<tr><td>'+esc(m[0])+'</td><td>'+ref+'<br><span class="sub">'+esc(m[2])+'</span></td></tr>';}
+  return h+'</table></details>';}
+function devoHTML(){
+  var c=cur.ch,s=song(c),dv=s.dv,st=cur.step,h='<div class="dots">',i,n=S.notes[c]||['','',''],r=S.done[c]||{};
+  if(!dv&&st!==1&&st!==2){st=cur.step=1;}
+  for(i=0;i<6;i++){var dis=(!dv&&i!==1&&i!==2);h+='<button data-step="'+i+'" class="'+(i===st?'on':(i<st?'dn':''))+'"'+(dis?' disabled style="opacity:.35"':'')+'>'+STEPS[i]+'</button>';}
+  h+='</div>';
+  if(st===0){h+='<div class="card"><h2>靜：安靜在神面前</h2><p class="sub">放下手邊的事，慢慢呼吸，用心，不用腦。</p><div class="quote">'+esc(dv.open)+'</div><button class="btn" data-step="1">我預備好了</button></div>';}
+  else if(st===1){h+='<div class="card"><h2>讀：創世記 '+c+' 章</h2><p class="sub">金色底的是本章主題經文。點一節可以畫線。</p>'+scHTML(c)+'<button class="btn" data-step="2">讀完了，來唱詩歌</button></div>';}
+  else if(st===2){h+='<div class="card"><p class="sub">第 '+s.al+' 輯《'+esc(s.an)+'》第 '+c+' 首</p><h2>唱：〈'+esc(s.t)+'〉</h2>';
+    if(s.yt){h+='<div class="yt" id="ytb"><img src="https://i.ytimg.com/vi/'+s.yt+'/hqdefault.jpg" alt=""><button id="ytp"><span>▶ 播放詩歌</span></button></div><p class="sub"><a href="https://youtu.be/'+s.yt+'" target="_blank" rel="noopener">在 YouTube 開啟</a></p>';}
+    else{h+='<p class="sub">這一章的詩歌影片還在製作中，先讀歌詞。</p>';}
+    h+=lyHTML(s)+mapHTML(s,c)+(dv?'<button class="btn" data-step="3">唱完了，來默想</button>':'<p class="sub">這一章的靈修內容製作中。</p>')+'</div>';}
+  else if(st===3){h+='<div class="card"><h2>想：默想</h2>';for(i=0;i<dv.essay.length;i++){h+='<p>'+esc(dv.essay[i])+'</p>';}
+    var labs=['看見神','看見自己','看見恩典'];
+    for(i=0;i<3;i++){h+='<h3>'+(i+1)+'　'+labs[i]+'</h3><p>'+esc(dv.q[i])+'</p><textarea data-n="'+i+'" placeholder="寫下我的領受（可不寫）">'+esc(n[i])+'</textarea>';}
+    h+='<button class="btn" data-step="4">下一步：行</button></div>';}
+  else if(st===4){h+='<div class="card"><h2>行：今天的 920 行動</h2><details id="d920"'+(S.seen920?'':' open')+'><summary>什麼是 920？誰是我的「2」？</summary>'+
+    '<p><b>920</b> 是 321 的生活操練。<b>2</b> 是每一位跟我有關係的人；<b>0</b> 是無己，不以自己為中心，讓耶穌在我裡面活；<b>9</b> 是聖靈所結的九種果子：仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制（加拉太書 5:22–23）。合起來就是：面對我的「2」，活出無己的「0」，結出「9」的果子。</p>'+
+    '<p><b>誰是我的「2」？</b>配偶、兒女、父母、同事、鄰居、小家的家人，凡是神放在我身邊的人，都是我的「2」。今天只選一位。</p></details>'+
+    '<div class="quote">'+esc(dv.act)+'</div><h3>今天我的「2」是誰？</h3><input type="text" id="who" placeholder="寫一個名字" value="'+esc(r.who||'')+'">'+
+    '<h3>我要做的一件事</h3><textarea id="act" placeholder="照上面的建議，或寫下自己的行動">'+esc(r.act||'')+'</textarea><button class="btn" data-step="5">下一步：禱</button></div>';}
+  else{h+='<div class="card"><h2>禱：回應禱告</h2><p>'+esc(dv.pray)+'</p></div><div class="card"><h2>小測驗</h2>';
+    for(i=0;i<dv.quiz.length;i++){var q=dv.quiz[i],j;h+='<p><b>'+(i+1)+'.</b> '+esc(q[0])+'</p>';for(j=0;j<3;j++){h+='<button class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(q[1][j])+'</button>';}h+='<p class="sub" id="qa'+i+'"></p>';}
+    h+='</div><div class="card"><h3>延伸經文</h3><p>'+esc(dv.ext.join('；'))+'</p><button class="btn" id="fin">'+(S.done[c]?'已完成，再記一次':'完成今天的靈修')+'</button></div>';}
+  return h;
+}
+function stash(){
+  var c=cur.ch,ta=view.getElementsByTagName('textarea'),i;
+  for(i=0;i<ta.length;i++){var ix=ta[i].getAttribute('data-n');if(ix!==null){S.notes[c]=S.notes[c]||['','',''];S.notes[c][parseInt(ix,10)]=ta[i].value;}}
+  if($('act')){cur.act=$('act').value;cur.who=$('who').value;if(S.done[c]){S.done[c].act=cur.act;S.done[c].who=cur.who;}S.seen920=1;}
+  save();
+}
+function bindDevo(){
+  var c=cur.ch,s=song(c);
+  view.onclick=function(e){
+    var t=e.target;
+    while(t&&t!==view&&!(t.getAttribute&&(t.getAttribute('data-step')!==null||t.getAttribute('data-v')||t.getAttribute('data-jump')||t.getAttribute('data-q')!==null||t.id==='ytp'||t.id==='fin'||t.id==='share'||t.getAttribute('data-open')))){t=t.parentNode;}
+    if(!t||t===view){return;}
+    if(t.id==='ytp'){$('ytb').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+s.yt+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="詩歌"></iframe>';return;}
+    if(t.getAttribute('data-jump')){e.preventDefault();var v=t.getAttribute('data-jump');stash();cur.step=1;render();var el=$('v'+v);if(el){el.scrollIntoView({block:'center'});el.className+=' fl';}return;}
+    if(t.getAttribute('data-v')){var vn=t.getAttribute('data-v');S.hl[c]=S.hl[c]||{};if(S.hl[c][vn]){delete S.hl[c][vn];t.className=t.className.replace(' hl','');}else{S.hl[c][vn]=1;t.className+=' hl';}save();return;}
+    if(t.getAttribute('data-q')!==null&&t.className.indexOf('opt')>=0){var qi=parseInt(t.getAttribute('data-q'),10),oi=parseInt(t.getAttribute('data-o'),10),q=s.dv.quiz[qi],os=view.getElementsByTagName('button'),i;
+      for(i=0;i<os.length;i++){if(os[i].getAttribute('data-q')===String(qi)){var o=parseInt(os[i].getAttribute('data-o'),10);os[i].className='opt'+(o===q[2]?' y':(o===oi?' x':''));}}
+      $('qa'+qi).innerHTML=(oi===q[2]?'答對了。':'答案是「'+esc(q[1][q[2]])+'」。')+'（'+esc(q[3])+'）';return;}
+    if(t.id==='fin'){stash();var old=S.done[c]||{};S.done[c]={d:today(),act:cur.act!=null?cur.act:(old.act||''),who:cur.who!=null?cur.who:(old.who||''),ok:null};if(!S.done[c].act){S.done[c].act=s.dv.act;}save();finish();return;}
+    if(t.id==='share'){var txt='〈'+s.t+'〉創世記 '+c+' 章\n'+chorus(s).join('\n')+'\n\n'+s.q+'（'+s.ref+'）\n321 聖經詩歌靈修';
+      if(navigator.share){navigator.share({text:txt});}else if(navigator.clipboard){navigator.clipboard.writeText(txt);t.innerHTML='已複製，可以貼給小家';}return;}
+    if(t.getAttribute('data-open')){cur.act=null;cur.who=null;open(parseInt(t.getAttribute('data-open'),10),0);return;}
+    if(t.getAttribute('data-step')!==null&&!t.disabled){stash();cur.step=parseInt(t.getAttribute('data-step'),10);render();window.scrollTo(0,0);}
+  };
+  view.oninput=function(){clearTimeout(cur.tm);cur.tm=setTimeout(stash,600);};
+}
+function finish(){
+  var c=cur.ch,s=song(c),nx=c<50?c+1:0;
+  view.innerHTML='<div class="card" style="text-align:center"><h2>感謝主，完成了創世記 '+c+' 章</h2><p class="sub">把這首歌帶進今天。</p><div class="ly ch" style="text-align:left">'+esc(chorus(s).join('\n'))+'</div>'+
+    (S.done[c].act?'<div class="quote" style="text-align:left"><span class="sub">今天的行動'+(S.done[c].who?'（'+esc(S.done[c].who)+'）':'')+'</span><br>'+esc(S.done[c].act)+'</div>':'')+
+    '<button class="btn" id="share">把副歌分享給小家</button>'+(nx?'<button class="btn ghost" data-open="'+nx+'">明天：創世記 '+nx+' 章〈'+esc(song(nx).t)+'〉</button>':'')+'</div>';
+  window.scrollTo(0,0);
+}
+function bindCommon(){
+  view.oninput=null;
+  view.onclick=function(e){
+    var t=e.target;
+    while(t&&t!==view&&!(t.getAttribute&&(t.getAttribute('data-open')||t.getAttribute('data-ok')||t.id))){t=t.parentNode;}
+    if(!t||t===view){return;}
+    if(t.getAttribute('data-ok')){var k=t.getAttribute('data-ok');if(t.getAttribute('data-v')==='1'){S.done[k].ok=1;}else{S.done[k].ask=today();}save();render();return;}
+    if(t.getAttribute('data-open')){cur.act=null;cur.who=null;open(parseInt(t.getAttribute('data-open'),10),parseInt(t.getAttribute('data-step')||'0',10));return;}
+    if(t.id==='fsm'){if(S.fs>0){S.fs--;}applyLook();save();return;}
+    if(t.id==='fsp'){if(S.fs<4){S.fs++;}applyLook();save();return;}
+    if(t.id==='thm'){S.theme=S.theme==='dark'?'light':'dark';applyLook();save();render();return;}
+    if(t.id==='exp'){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S));a.download='321biblesong-'+today()+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);return;}
+    if(t.id==='imp'){$('impf').click();return;}
+  };
+  var f=$('impf');
+  if(f){f.onchange=function(){var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(o&&o.done){S=o;save();applyLook();render();}}catch(e){}};if(f.files[0]){fr.readAsText(f.files[0]);}};}
+}
+document.getElementById('nav').onclick=function(e){var t=e.target;while(t&&!t.getAttribute('data-t')){t=t.parentNode;if(!t||t===document.body){return;}}if(cur.ch){stash();}setTab(t.getAttribute('data-t'));window.scrollTo(0,0);};
+$('back').onclick=function(){stash();cur.ch=0;render();};
+applyLook();render();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}
+})();
+</script>
+</body>
+</html>
