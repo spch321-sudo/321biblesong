@@ -56,6 +56,12 @@ html[data-theme="dark"] .btn{background:#f0c24a;color:#14204a}
 #cdbg canvas{width:min(92vw,420px);height:auto;border-radius:10px;margin:6px 0}
 #cdbg .bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:460px}
 #cdbg .bar button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;font-size:.95em;background:#e8c26a;color:#14204a}
+ #plbar{position:fixed;left:0;right:0;z-index:6;background:var(--navy);color:#fff;padding:6px 12px 8px;box-shadow:0 -2px 10px rgba(0,0,0,.25)}
+#plbar .r1{display:flex;align-items:center;gap:8px}#plbar #pltt{flex:1;font-weight:700;font-size:.95em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plbar button{border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:1em;padding:6px 10px;min-width:38px}
+#plbar #pllp{font-size:.8em}#plbar .r2{display:flex;align-items:center;gap:8px;margin-top:4px}#plbar .r2 span{font-size:.75em;min-width:2.6em;text-align:center}#plbar input{flex:1;min-width:0}
+#plbar #plpp{background:#e8c26a;color:#14204a;font-weight:700}#plbar .sub{color:#f0d98a;margin:0;font-size:.8em}
+body.pl main{padding-bottom:calc(96px + 92px + env(safe-area-inset-bottom))}
 .tts{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tts button{border:0;border-radius:10px;background:var(--navy);color:#fff;font-size:.95em;font-weight:700;padding:9px 12px}
 html[data-theme="dark"] .tts button{background:#f0c24a;color:#14204a}
@@ -123,8 +129,8 @@ a{color:var(--gold)}
 <script src="data/sc.js"></script>
 <script>
 (function(){
-var VER='1.7.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
-var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0};
+var VER='1.8.0', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0,pl:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var T={on:false,paused:false,ch:0,curv:0,items:[],idx:0,cache:{}},TG=0,TA=null,TURL='https://azure-tts.spch321.workers.dev';
@@ -247,7 +253,7 @@ function devoHTML(){
   else if(st===2){h+='<div class="card"><p class="sub">第 '+s.al+' 輯《'+esc(s.an)+'》第 '+c+' 首</p><h2>唱：〈'+esc(s.t)+'〉</h2>';
     if(s.yt){h+='<div class="yt" id="ytb"><img src="https://i.ytimg.com/vi/'+s.yt+'/hqdefault.jpg" alt=""><button id="ytp"><span>▶ 播放詩歌</span></button></div><p class="sub"><a href="https://youtu.be/'+s.yt+'" target="_blank" rel="noopener">在 YouTube 開啟</a></p>';}
     else if(!s.au){h+='<p class="sub">這一章的詩歌影片還在製作中，先讀歌詞。</p>';}
-    if(s.au){h+='<p class="sub" style="margin:6px 0 2px">'+(s.yt?'看不到影片時，可以直接聽音檔：':'聽這首詩歌：')+'</p><audio id="aud" controls preload="none" src="'+s.au+'" style="width:100%;margin:0 0 12px"></audio>';}
+    if(s.au){h+='<p class="sub" style="margin:6px 0 2px">'+(s.yt?'也可以直接聽音檔（關掉螢幕、換頁都能繼續聽）：':'聽這首詩歌（關掉螢幕、換頁都能繼續聽）：')+'</p><button class="btn" id="plbtn" style="margin:0 0 6px"></button><button class="btn sm ghost" id="pllb" style="margin:0 0 12px"></button>';}
     h+=lyHTML(s)+mapHTML(s,c)+(dv?'<button class="btn" data-step="3">唱完了，來默想</button>':'<p class="sub">這一章的靈修內容製作中。</p>')+'</div>';}
   else if(st===3){h+='<div class="card"><h2>想：默想</h2>';for(i=0;i<dv.essay.length;i++){h+='<p>'+esc(dv.essay[i])+'</p>';}
     var labs=['看見神','看見自己','看見恩典'];
@@ -272,12 +278,15 @@ function stash(){
 function bindDevo(){
   var c=cur.ch,s=song(c);
   if($('ttsbar')){$('ttsbar').onclick=ttsBarClick;ttsUI();}
+  plUI();
   view.onclick=function(e){
     var t=e.target;
-    while(t&&t!==view&&!(t.getAttribute&&(t.getAttribute('data-step')!==null||t.getAttribute('data-v')||t.getAttribute('data-jump')||t.getAttribute('data-q')!==null||t.getAttribute('data-ext')!==null||t.id==='ytp'||t.id==='xzask'||t.id==='fin'||t.id==='share'||t.getAttribute('data-open')))){t=t.parentNode;}
+    while(t&&t!==view&&!(t.getAttribute&&(t.getAttribute('data-step')!==null||t.getAttribute('data-v')||t.getAttribute('data-jump')||t.getAttribute('data-q')!==null||t.getAttribute('data-ext')!==null||t.id==='ytp'||t.id==='plbtn'||t.id==='pllb'||t.id==='xzask'||t.id==='fin'||t.id==='share'||t.getAttribute('data-open')))){t=t.parentNode;}
     if(!t||t===view){return;}
+    if(t.id==='plbtn'){plToggle(c);return;}
+    if(t.id==='pllb'){plLoop();return;}
     if(t.id==='xzask'){stash();xzOpen(c,0);return;}
-    if(t.id==='ytp'){$('ytb').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+s.yt+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="詩歌"></iframe>';return;}
+    if(t.id==='ytp'){if(plPlaying()){PL.a.pause();}$('ytb').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+s.yt+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="詩歌"></iframe>';return;}
     if(t.getAttribute('data-ext')!==null){var ex=$('ex'+t.getAttribute('data-ext'));ex.style.display=ex.style.display==='none'?'':'none';return;}
     if(t.getAttribute('data-jump')){e.preventDefault();var v=t.getAttribute('data-jump');stash();cur.step=1;render();var el=$('v'+v);if(el){el.scrollIntoView({block:'center'});el.className+=' fl';}return;}
     if(t.getAttribute('data-v')){openSheet(c,parseInt(t.getAttribute('data-v'),10));return;}
@@ -467,6 +476,82 @@ function cdSave(){
   },'image/png');
 }
 
+/* ===== 詩歌音檔：全域播放器（背景播放、循環、換頁不中斷） ===== */
+var PL={a:null,c:0,loop:0,rdy:false},PLOOP=['不循環','單曲循環','全部循環'];
+function plList(){var o=[],k;for(k=1;k<=50;k++){var s=BOOK.songs[k];if(s&&s.au){o.push(k);}}return o;}
+function plAudio(){if(!PL.a){var a=PL.a=new Audio();a.preload='auto';
+  a.onended=function(){plEnded();};
+  a.ontimeupdate=function(){plProg();};
+  a.onplay=a.onpause=function(){plUI();try{if('mediaSession' in navigator){navigator.mediaSession.playbackState=a.paused?'paused':'playing';}}catch(e){}};
+  a.onerror=function(){var m=$('plmsg');if(m){m.textContent='音檔暫時讀不到，請確認網路。';}};
+}return PL.a;}
+function plPlaying(){return !!(PL.a&&PL.c&&!PL.a.paused&&!PL.a.ended);}
+function plPlay(c){
+  var s=BOOK.songs[c];if(!s||!s.au){return;}
+  if(T.on){ttsStop();}
+  var a=plAudio();
+  if(PL.c!==c){PL.c=c;a.src=s.au;}
+  PL.rdy=true;a.loop=(S.pl===1);
+  var p=a.play();if(p&&p.catch){p.catch(function(){plUI();});}
+  plMedia();plBar();plUI();
+}
+function plToggle(c){
+  if(PL.c===c&&PL.a){if(PL.a.paused||PL.a.ended){PL.a.play();}else{PL.a.pause();}plUI();}else{plPlay(c);}
+}
+function plStep(d){
+  var l=plList();if(!l.length||!PL.c){return;}
+  var i=l.indexOf(PL.c)+d;if(i<0){i=l.length-1;}if(i>=l.length){i=0;}
+  plPlay(l[i]);
+}
+function plEnded(){
+  if(S.pl===2){plStep(1);}
+  else{plUI();}
+}
+function plLoop(){S.pl=((S.pl||0)+1)%3;save();if(PL.a){PL.a.loop=(S.pl===1);}plUI();}
+function plBar(){
+  var b=$('plbar');
+  if(!b){b=document.createElement('div');b.id='plbar';
+    b.innerHTML='<div class="r1"><span id="pltt" data-pl="open"></span><button data-pl="lp" id="pllp"></button></div>'+
+      '<div class="r2"><button data-pl="pv" aria-label="上一首">⏮</button><button data-pl="pp" id="plpp">▶</button><button data-pl="nx" aria-label="下一首">⏭</button>'+
+      '<span id="plt1">0:00</span><input type="range" id="plsk" min="0" max="1000" value="0"><span id="plt2">0:00</span></div><div id="plmsg" class="sub"></div>';
+    document.body.appendChild(b);
+    b.onclick=function(e){var t=e.target,a=t.getAttribute&&t.getAttribute('data-pl');if(!a){return;}
+      if(a==='pp'){plToggle(PL.c);}else if(a==='pv'){plStep(-1);}else if(a==='nx'){plStep(1);}else if(a==='lp'){plLoop();}
+      else if(a==='open'){if(PL.c){stash&&cur.ch&&stash();cur.ch=PL.c;cur.step=2;render();window.scrollTo(0,0);}}};
+    $('plsk').oninput=function(){var a=PL.a;if(a&&a.duration&&isFinite(a.duration)){a.currentTime=a.duration*($('plsk').value/1000);}};
+    window.addEventListener('resize',plPos);
+  }
+  document.body.className=(document.body.className.replace(/ ?pl\b/g,'')+' pl').replace(/^ /,'');
+  plPos();
+}
+function plPos(){var b=$('plbar'),n=$('nav');if(b&&n){b.style.bottom=n.offsetHeight+'px';}}
+function fmt(t){if(!t||!isFinite(t)){return '0:00';}var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
+function plProg(){
+  var a=PL.a;if(!a||!$('plsk')){return;}
+  if(a.duration&&isFinite(a.duration)&&document.activeElement!==$('plsk')){$('plsk').value=Math.round(a.currentTime/a.duration*1000);}
+  $('plt1').textContent=fmt(a.currentTime);$('plt2').textContent=fmt(a.duration);
+}
+function plUI(){
+  var s=PL.c?BOOK.songs[PL.c]:null;
+  if($('pltt')&&s){$('pltt').textContent='創世記 '+PL.c+'　'+s.t;}
+  if($('plpp')){$('plpp').textContent=plPlaying()?'⏸':'▶';}
+  if($('pllp')){$('pllp').textContent='🔁 '+PLOOP[S.pl||0];}
+  var b=$('plbtn'),c=cur.ch;
+  if(b){b.textContent=(PL.c===c&&plPlaying())?'⏸ 暫停':'▶ 播放這首（可背景播放）';}
+  var l=$('pllb');if(l){l.textContent='🔁 '+PLOOP[S.pl||0];}
+  plProg();
+}
+function plMedia(){
+  try{if('mediaSession' in navigator){var s=BOOK.songs[PL.c];
+    navigator.mediaSession.metadata=new MediaMetadata({title:s.t,artist:'321 聖經詩歌靈修',album:'創世記 '+PL.c+' 章',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]});
+    navigator.mediaSession.setActionHandler('play',function(){PL.a.play();});
+    navigator.mediaSession.setActionHandler('pause',function(){PL.a.pause();});
+    navigator.mediaSession.setActionHandler('previoustrack',function(){plStep(-1);});
+    navigator.mediaSession.setActionHandler('nexttrack',function(){plStep(1);});
+    try{navigator.mediaSession.setActionHandler('seekto',function(d){if(d&&d.seekTime!=null){PL.a.currentTime=d.seekTime;}});}catch(e){}
+  }}catch(e){}
+}
+
 /* ===== 朗讀 ===== */
 var SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function mkOf(c,v){var m=S.hl[c]&&S.hl[c][v];if(m===1){m={c:0,n:''};S.hl[c][v]=m;}return m||null;}
@@ -503,7 +588,7 @@ function ttsItems(c){
 }
 function ttsAudio(){if(!TA){TA=new Audio();TA.preload='auto';}return TA;}
 function ttsStart(c,fromV,only){
-  ttsStop(true);
+  ttsStop(true);if(plPlaying()){PL.a.pause();}
   var a=ttsAudio();try{a.src=SIL;var pr=a.play();if(pr&&pr.catch){pr.catch(function(){});}}catch(e){}
   T.items=ttsItems(c);if(only){T.items=T.items.filter(function(x){return x.v===only;});}T.ch=c;T.on=true;T.paused=false;T.cache={};T.gen=++TG;
   var k=0,i;for(i=0;i<T.items.length;i++){if(T.items[i].v>=fromV){k=i;break;}}
@@ -511,7 +596,7 @@ function ttsStart(c,fromV,only){
   ttsMedia();
 }
 function ttsStartText(txt){
-  ttsStop(true);
+  ttsStop(true);if(plPlaying()){PL.a.pause();}
   var a=ttsAudio();try{a.src=SIL;var pr=a.play();if(pr&&pr.catch){pr.catch(function(){});}}catch(e){}
   var ps=txt.replace(/\s+/g,' ').match(/[^。；？！\n]+[。；？！]?/g)||[txt],out=[],cur2='',j;
   for(j=0;j<ps.length;j++){if((cur2+ps[j]).length>110&&cur2){out.push({v:0,t:cur2});cur2='';}cur2+=ps[j];}
@@ -651,7 +736,7 @@ function marksHTML(){
 var UP={reg:null,newV:'',timer:0,bar:null};
 function upBusy(){
   if(T.on||$('shbg')||$('xzp')||$('cdbg')){return true;}
-  var a=$('aud');if(a&&!a.paused&&!a.ended){return true;}
+  if(plPlaying()){return true;}
   if($('ytb')&&$('ytb').querySelector&&$('ytb').querySelector('iframe')){return true;}
   var ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')){return true;}
   return false;
