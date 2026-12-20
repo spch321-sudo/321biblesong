@@ -1,4 +1,4 @@
-var CACHE='bsd321-v1.9.0-pn1220-gn1220';
+var CACHE='bsd321-v1.9.0-pn1220-gn1220b';
 var FILES=['./','index.html','manifest.json','config.js','data/gen.js','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/cover.jpg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k.indexOf('bsd321-')===0&&k!==CACHE){return caches.delete(k);}}));}).then(function(){return self.clients.claim();}));});
