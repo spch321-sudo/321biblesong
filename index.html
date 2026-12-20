@@ -129,7 +129,7 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.9.0-pn1220-gn1220b', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.9.0-pn1220-gn1220bc', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0,pl:0,sh:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -700,7 +700,7 @@ var PRE321G = [[/[種种]地/g,'眾第'],[/看中/g,'看眾'],[/[處处]女/g,'�
  [/裂[縫缝]/g,"裂鳳"],
  [/耶路撒冷/g,"耶路仨冷"],
  [/撒母耳/g,"仨母耳"],
- [/撒迦利[亞亚]/g,"薩迦利亞"],[/得[進进]/g,"德進"],[/次行/g,"次形"],
+ [/撒迦利[亞亚]/g,"薩迦利亞"],[/得[進进]/g,"德進"],[/次行/g,"次形"],[/(已[經经]|病|孕)重(?=了|。|，|；)/g,"$1眾"],
  [/撒拉/g,"仨拉"],
  [/撒[瑪玛]利[亞亚]/g,"仨瑪利亞"],
  [/撒督/g,"仨督"],
