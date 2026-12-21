@@ -129,7 +129,7 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.9.0-pn1220-gn1220bc', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.9.0-pn1220-gn1220bc-pn1222', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0,pl:0,sh:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -644,7 +644,7 @@ function ttsShow(v){
   var el=$('v'+v);if(el){el.className+=' rd';var r=el.getBoundingClientRect();if(r.top<120||r.bottom>window.innerHeight-90){el.scrollIntoView({block:'center',behavior:'smooth'});}}
 }
 /* 321-reading-pronunciation 2026-12-20：整詞同音字表（含長子→掌紫），只改送去語音的字 */
-var PRE321G = [[/[種种]地/g,'眾第'],[/看中/g,'看眾'],[/[處处]女/g,'楚女']].concat([[/同行/g,"同形"],
+var PRE321G = [[/[種种]地/g,'眾第'],[/看中/g,'看眾'],[/[處处]女/g,'楚女']].concat([[/多行(?=神蹟|神迹|奇事|奇蹟|奇迹|不義|不义|善事)/g,'多形'],[/同行/g,"同形"],
  [/倒嚼/g,"倒叫"],
  [/切切/g,"怯怯"],
  [/(本|名|身|福|[緣缘])分/g,"$1份"],
