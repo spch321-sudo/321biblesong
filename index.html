@@ -129,7 +129,7 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.9.0-pn1220-gn1220bc-pn1222', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.9.1-pn1220-gn1220bc-pn1222-bg1224', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0,pl:0,sh:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -232,6 +232,7 @@ function meHTML(){
     h+='<button class="btn sm ghost" data-open="'+ks[i]+'">再讀這一章</button></details>';}
   h+='</div>'+marksHTML()+'<div class="card"><h2>設定</h2><h3>字的大小</h3><button class="btn sm ghost" id="fsm">小一點</button><button class="btn sm ghost" id="fsp">大一點</button>'+
      '<h3>語言／语言</h3><button class="btn sm '+(S.lang==='sc'?'ghost':'')+'" id="lgtc">繁體</button><button class="btn sm '+(S.lang==='sc'?'':'ghost')+'" id="lgsc">简体</button>'+
+     '<h3>朗讀背景音樂</h3><p class="hint" style="margin:0 0 8px">朗讀聖經時自動播放讀經音樂，暫停或停止朗讀，音樂也跟著停。</p><button class="btn sm" id="bgmset">🎵 音樂設定</button>'+
      '<h3>畫面</h3><button class="btn sm ghost" id="thm">'+(S.theme==='dark'?'改成淺色':'改成深色')+'</button>'+
      '<h3>我的資料</h3><p class="sub">紀錄只存在這支手機裡。換手機前請先匯出。</p><button class="btn sm ghost" id="exp">匯出</button><button class="btn sm ghost" id="imp">匯入</button><input type="file" id="impf" accept=".json,application/json" style="display:none"></div>'+
      '<div class="card"><h2>更新</h2><p class="sub">App 會自動更新。想立刻確認，可以按下面的按鈕。</p><button class="btn sm ghost" id="upchk">檢查更新</button><button class="btn sm ghost" id="upfor">強制更新</button><p class="sub" id="upmsg"></p></div>'+
@@ -335,6 +336,7 @@ function bindCommon(){
     if(t.id==='thm'){S.theme=S.theme==='dark'?'light':'dark';applyLook();save();render();return;}
     if(t.id==='exp'){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S));a.download='321biblesong-'+today()+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);return;}
     if(t.id==='imp'){$('impf').click();return;}
+    if(t.id==='bgmset'){if(window.BGM321&&BGM321.open){BGM321.open();}return;}
     if(t.id==='lgtc'||t.id==='lgsc'){S.lang=t.id==='lgsc'?'sc':'tc';save();langApply();render();return;}
     var mx=/^(xsc|xsa|xsd)_(\d+)$/.exec(t.id||'');
     if(mx){var xi=parseInt(mx[2],10),xo=(S.xzs||[])[xi];if(!xo){return;}
@@ -610,6 +612,10 @@ function ttsItems(c){
     if(cur2){out.push({v:v,t:cur2});}}
   return out;
 }
+/* 朗讀背景音樂 bgm321.js 的接頭：它靠全域 spk 判斷是否正在朗讀（on／paused／started）。
+   按下朗讀的那一下就讓音樂一起開始：iPhone 規定聲音要在手指點擊的當下啟動，晚半拍就得再點一次。 */
+var spk={abort:false};window.spk=spk;   /* 本頁程式包在函式裡，要掛到 window 上 bgm321.js 才看得到 */
+try{Object.defineProperty(spk,'on',{get:function(){return !!T.on;}});Object.defineProperty(spk,'paused',{get:function(){return !!T.paused;}});}catch(e){}
 function ttsAudio(){if(!TA){TA=new Audio();TA.preload='auto';}return TA;}
 function ttsStart(c,fromV,only){
   ttsStop(true);if(plPlaying()){PL.a.pause();}
@@ -890,5 +896,6 @@ window.addEventListener('load',upInit);
 
 })();
 </script>
+<script src="bgm321.js?v=bg1224"></script>
 </body>
 </html>
