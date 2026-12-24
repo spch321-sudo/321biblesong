@@ -50,7 +50,8 @@ html[data-theme="dark"] .btn{background:#f0c24a;color:#14204a}
 .v.hl{text-decoration:none}
 .v.hl.c0{background:#ffe27a99}.v.hl.c1{background:#ffb3a799}.v.hl.c2{background:#b9e4a199}.v.hl.c3{background:#a8d8f099}.v.hl.c4{background:#d9c2f099}.v.hl.c5{background:#ffc98a99}.v.hl.c6{background:#f5a9d099}.v.hl.c7{background:#cfd8dc99}
 .v.nt:after{content:'✎';font-size:.7em;color:var(--gold);margin-left:2px}
-.v.rd{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;background:var(--goldbg)}
+.v.rd{border-radius:6px;background:#ffd76a}
+html[data-theme="dark"] .v.rd{background:#7a5c00}
 .v .en{display:block;font-size:.82em;color:var(--sub);line-height:1.5;margin:2px 0 8px;font-family:Georgia,serif}
 #cdbg{position:fixed;inset:0;z-index:92;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom))}
 #cdbg canvas{width:min(92vw,420px);height:auto;border-radius:10px;margin:6px 0}
@@ -129,7 +130,7 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.9.1-pn1220-gn1220bc-pn1222-bg1224', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var VER='1.9.2-pn1220-gn1220bc-pn1222-bg1224', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
 var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0,pl:0,sh:0};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
