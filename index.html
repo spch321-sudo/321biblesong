@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script>/* xc321-native：裝置語音，中文優先曉辰 */(function(){try{var ss=window.speechSynthesis;if(!ss||ss.__xc)return;var sp=ss.speak.bind(ss);ss.__xc=1;ss.speak=function(u){try{if(u&&!u.voice&&/^zh/i.test(u.lang||'')){var vs=ss.getVoices()||[];for(var i=0;i<vs.length;i++){if(/曉辰|晓辰|Xiaochen/i.test(vs[i].name||'')){u.voice=vs[i];u.lang=vs[i].lang||u.lang;break;}}}}catch(e){}return sp(u);};}catch(e){}})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>321 聖經詩歌靈修</title>
@@ -130,9 +132,9 @@ a{color:var(--gold)}
 <script src="data/gen.js"></script>
 <script>
 (function(){
-var VER='1.9.2-pn1220-gn1220bc-pn1222-bg1224', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
-var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:0,tr:1,lang:'tc',par:0,pl:0,sh:0};
-try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){}
+var VER='1.9.2-pn1220-gn1220bc-pn1222-bg1224-xc1224', KEY='bsd321', BOOK=BSD.GEN, STEPS=['靜','讀','唱','想','行','禱'];
+var S={done:{},notes:{},hl:{},fs:1,theme:'light',seen920:0,tv:2,tr:1,lang:'tc',par:0,pl:0,sh:0};
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o){S[k]=o[k];}}}catch(e){} if(!S.xc1224){S.tv=2;S.xc1224=1;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var T={on:false,paused:false,ch:0,curv:0,items:[],idx:0,cache:{}},TG=0,TA=null,TURL='https://azure-tts.spch321.workers.dev';
 var VOICES=[['雲哲（男）','zh-TW-YunJheNeural'],['雲帆（男）','zh-CN-Yunfan:DragonHDLatestNeural'],['曉辰（女）','zh-CN-Xiaochen:DragonHDLatestNeural']],RATES=[['慢','-15%',0.85],['正常','+0%',1],['快','+15%',1.15]],COLORS=['#ffe27a','#ffb3a7','#b9e4a1','#a8d8f0','#d9c2f0','#ffc98a','#f5a9d0','#cfd8dc'];
